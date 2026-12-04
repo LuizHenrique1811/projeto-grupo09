@@ -1,0 +1,69 @@
+# Projeto Final · Grupo 09 — Economia: Dólar, Selic e inflação
+
+Disciplina de Data Science · Engenharia de Software · UniEVANGÉLICA · 8o período
+
+## Tema e pergunta-guia
+
+**Tema:** câmbio, juros e inflação no Brasil. O ponto de partida é o dataset do trabalho de limpeza: dólar PTAX e meta Selic da API SGS do Banco Central.
+
+**Pergunta-guia:** Como a Selic reagiu à inflação nos últimos 10 anos, e o dólar acompanhou?
+
+**Período:** janeiro de 2016 a dezembro de 2025.
+
+## Integrantes
+
+- NOME COMPLETO 1
+- NOME COMPLETO 2
+- NOME COMPLETO 3
+- NOME COMPLETO 4
+- NOME COMPLETO 5
+
+## Fontes de dados
+
+| # | Fonte | Publicador | Link | Data da coleta | Formato |
+|---|---|---|---|---|---|
+| Principal | SGS série 1: taxa de câmbio, dólar PTAX (venda), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 04/12/2026 | JSON (API) |
+| Principal | SGS série 432: meta da taxa Selic definida pelo Copom (% a.a.), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 04/12/2026 | JSON (API) |
+| Nova 1 | SIDRA tabela 1737: IPCA, variação mensal (v63) e acumulada em 12 meses (v2265) | **IBGE** | https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/all · tabela: https://sidra.ibge.gov.br/tabela/1737 | 04/12/2026 | JSON (API) |
+| Nova 2 | Boletim Focus: expectativa de mercado para o IPCA dos próximos 12 meses (mediana, série suavizada) | Banco Central do Brasil (API Olinda) | https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses | 04/12/2026 | JSON (API OData) |
+
+A URL exata de cada requisição e a data em que ela foi feita ficam registradas em `dados/brutos/coleta.json`, que o notebook gera na coleta.
+
+**Sobre as fontes:** o enunciado sugere o IPCA pela série 433 do SGS e as expectativas do Focus. As duas são publicadas pelo Banco Central, o mesmo publicador da fonte principal. Por isso o grupo busca o IPCA direto no IBGE, que calcula o índice, pela API SIDRA. É o mesmo dado da série 433, vindo do publicador original.
+
+## Estrutura
+
+```
+projeto-grupo09/
+├── README.md
+├── requirements.txt
+├── dados/
+│   ├── brutos/        # respostas das APIs sem alteração + coleta.json
+│   ├── tratados/      # base diária e base mensal integrada (CSV)
+│   └── projeto.db     # (checkpoint 2)
+├── notebooks/
+│   ├── 01_extracao_integracao.ipynb
+│   ├── 02_etl_sql.ipynb            # (checkpoint 2)
+│   └── 03_eda_visualizacao.ipynb   # (checkpoint 3)
+├── sql/consultas.sql               # (checkpoint 2)
+├── figuras/
+└── docs/
+```
+
+## Como rodar
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook notebooks/01_extracao_integracao.ipynb
+```
+
+No Jupyter: **Kernel → Restart & Run All**. Na primeira execução, o notebook baixa as quatro fontes e salva as respostas em `dados/brutos/`. Nas execuções seguintes, ele usa esses arquivos e funciona sem internet. Para coletar de novo, mude `REBAIXAR = True` na primeira célula.
+
+## Status
+
+- [x] **CP1:** fontes escolhidas, extração, limpeza, harmonização da chave e merges validados com `indicator=True` e `validate=`
+- [ ] CP2: banco SQLite e consultas
+- [ ] CP3: perguntas, hipóteses e painel
+- [ ] Entrega final e pitch (link do vídeo aqui)
