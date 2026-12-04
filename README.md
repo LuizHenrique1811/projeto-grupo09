@@ -12,11 +12,10 @@ Disciplina de Data Science · Engenharia de Software · UniEVANGÉLICA · 8o per
 
 ## Integrantes
 
-- NOME COMPLETO 1
-- NOME COMPLETO 2
-- NOME COMPLETO 3
-- NOME COMPLETO 4
-- NOME COMPLETO 5
+- Luiz Henrique Cunha Siqueira (matrícula 2311269)
+- Marcos Paulo Moreira Damascena (matrícula 2310004)
+- Pedro Henrique Matias Echebarria (matrícula 2310055)
+- João Paulo Arantes (matrícula 2310138)
 
 ## Fontes de dados
 
