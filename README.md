@@ -45,8 +45,14 @@ projeto-grupo09/
 │   ├── 02_etl_sql.ipynb            # carga no SQLite, consultas e VIEW
 │   └── 03_eda_visualizacao.ipynb   # perguntas, hipóteses e gráficos
 ├── sql/consultas.sql               # consultas do notebook 02
-├── figuras/                        # gráficos do notebook 03 (PNG)
+├── figuras/                        # 7 gráficos e o painel final do notebook 03 (PNG)
 └── docs/
+    ├── dicionario_dados.md         # tabelas, colunas, unidades e fontes
+    ├── diagrama_pipeline.md        # fluxo em Mermaid (+ diagrama_pipeline.png)
+    ├── resumo_executivo.pdf        # 1 página para o público
+    ├── pitch_slides.pdf            # slides do vídeo
+    ├── roteiro_pitch.md            # sugestão de fala, dividida entre os 4
+    └── gerar_documentos.py         # gera o PNG do diagrama e os dois PDFs
 ```
 
 ## Como rodar
@@ -58,7 +64,13 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Rode os notebooks na ordem: `01_extracao_integracao`, `02_etl_sql` e `03_eda_visualizacao`. O 02 gera `dados/projeto.db` e `sql/consultas.sql`.
+Rode os notebooks na ordem: `01_extracao_integracao`, `02_etl_sql` e `03_eda_visualizacao`. O 02 gera `dados/projeto.db` e `sql/consultas.sql`; o 03 gera as figuras em `figuras/`.
+
+Depois, para refazer o diagrama, o resumo executivo e os slides:
+
+```bash
+python docs/gerar_documentos.py
+```
 
 No Jupyter: **Kernel → Restart & Run All**. Na primeira execução, o notebook baixa as quatro fontes e salva as respostas em `dados/brutos/`. Nas execuções seguintes, ele usa esses arquivos e funciona sem internet. Para coletar de novo, mude `REBAIXAR = True` na primeira célula.
 
@@ -67,4 +79,8 @@ No Jupyter: **Kernel → Restart & Run All**. Na primeira execução, o notebook
 - [x] **CP1:** fontes escolhidas, extração, limpeza, harmonização da chave e merges validados com `indicator=True` e `validate=`
 - [x] **CP2:** `DataFrame.join` no notebook 01, banco SQLite com 4 tabelas tipadas, 10 consultas comentadas, VIEW `vw_painel_mensal` e conferência com Pandas
 - [x] **CP3:** notebook 02 concluído (10 consultas, VIEW e conferência com Pandas) e notebook 03 parcial: público-alvo, Big Idea, 5 perguntas com hipóteses e status provisório, análises univariada e bivariada e 5 gráficos em `figuras/`
-- [ ] Entrega final e pitch (link do vídeo aqui)
+- [x] **Entrega final (material):** notebook 03 completo, com status final das hipóteses, 7 gráficos de 5 tipos, exercício antes/depois e painel final; dicionário de dados, diagrama do pipeline, resumo executivo, slides e roteiro do pitch em `docs/`
+- [ ] Commits de todos os integrantes
+- [ ] Vídeo do pitch (5 a 7 minutos, todos falando)
+
+**Link do vídeo:** (a preencher pelo grupo)
