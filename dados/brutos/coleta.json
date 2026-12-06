@@ -1,0 +1,32 @@
+{
+  "sgs_1_dolar_ptax_2016_2020.json": {
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API)"
+  },
+  "sgs_1_dolar_ptax_2021_2025.json": {
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2021&dataFinal=31/12/2025",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API)"
+  },
+  "sgs_432_meta_selic_2016_2020.json": {
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API)"
+  },
+  "sgs_432_meta_selic_2021_2025.json": {
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2021&dataFinal=31/12/2025",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API)"
+  },
+  "sidra_1737_ipca.json": {
+    "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/201501-202612",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API)"
+  },
+  "focus_ipca_12m.json": {
+    "url": "https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses?$top=10000&$select=Indicador,Data,Suavizada,Mediana,numeroRespondentes,baseCalculo&$filter=Indicador%20eq%20%27IPCA%27%20and%20Suavizada%20eq%20%27S%27%20and%20baseCalculo%20eq%200%20and%20Data%20ge%20%272016-01-01%27%20and%20Data%20le%20%272025-12-31%27&$orderby=Data&$format=json",
+    "data_coleta": "2026-12-06",
+    "formato": "JSON (API OData)"
+  }
+}

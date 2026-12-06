@@ -21,10 +21,10 @@ Disciplina de Data Science · Engenharia de Software · UniEVANGÉLICA · 8o per
 
 | # | Fonte | Publicador | Link | Data da coleta | Formato |
 |---|---|---|---|---|---|
-| Principal | SGS série 1: taxa de câmbio, dólar PTAX (venda), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 04/12/2026 | JSON (API) |
-| Principal | SGS série 432: meta da taxa Selic definida pelo Copom (% a.a.), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 04/12/2026 | JSON (API) |
-| Nova 1 | SIDRA tabela 1737: IPCA, variação mensal (v63) e acumulada em 12 meses (v2265) | **IBGE** | https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/all · tabela: https://sidra.ibge.gov.br/tabela/1737 | 04/12/2026 | JSON (API) |
-| Nova 2 | Boletim Focus: expectativa de mercado para o IPCA dos próximos 12 meses (mediana, série suavizada) | Banco Central do Brasil (API Olinda) | https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses | 04/12/2026 | JSON (API OData) |
+| Principal | SGS série 1: taxa de câmbio, dólar PTAX (venda), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 06/12/2026 | JSON (API) |
+| Principal | SGS série 432: meta da taxa Selic definida pelo Copom (% a.a.), diária | Banco Central do Brasil | https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01/01/2016&dataFinal=31/12/2020 (e a janela 2021–2025) | 06/12/2026 | JSON (API) |
+| Nova 1 | SIDRA tabela 1737: IPCA, variação mensal (v63) e acumulada em 12 meses (v2265) | **IBGE** | https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/201501-202612 · tabela: https://sidra.ibge.gov.br/tabela/1737 | 06/12/2026 | JSON (API) |
+| Nova 2 | Boletim Focus: expectativa de mercado para o IPCA dos próximos 12 meses (mediana, série suavizada) | Banco Central do Brasil (API Olinda) | https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoInflacao12Meses | 06/12/2026 | JSON (API OData) |
 
 A URL exata de cada requisição e a data em que ela foi feita ficam registradas em `dados/brutos/coleta.json`, que o notebook gera na coleta.
 
@@ -39,12 +39,12 @@ projeto-grupo09/
 ├── dados/
 │   ├── brutos/        # respostas das APIs sem alteração + coleta.json
 │   ├── tratados/      # base diária e base mensal integrada (CSV)
-│   └── projeto.db     # (checkpoint 2)
+│   └── projeto.db     # banco SQLite gerado pelo notebook 02
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb
-│   ├── 02_etl_sql.ipynb            # (checkpoint 2)
+│   ├── 02_etl_sql.ipynb            # carga no SQLite, consultas e VIEW
 │   └── 03_eda_visualizacao.ipynb   # (checkpoint 3)
-├── sql/consultas.sql               # (checkpoint 2)
+├── sql/consultas.sql               # consultas do notebook 02
 ├── figuras/
 └── docs/
 ```
@@ -55,14 +55,16 @@ projeto-grupo09/
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-jupyter notebook notebooks/01_extracao_integracao.ipynb
+jupyter notebook
 ```
+
+Rode os notebooks na ordem: `01_extracao_integracao`, `02_etl_sql` e `03_eda_visualizacao`. O 02 gera `dados/projeto.db` e `sql/consultas.sql`.
 
 No Jupyter: **Kernel → Restart & Run All**. Na primeira execução, o notebook baixa as quatro fontes e salva as respostas em `dados/brutos/`. Nas execuções seguintes, ele usa esses arquivos e funciona sem internet. Para coletar de novo, mude `REBAIXAR = True` na primeira célula.
 
 ## Status
 
 - [x] **CP1:** fontes escolhidas, extração, limpeza, harmonização da chave e merges validados com `indicator=True` e `validate=`
-- [ ] CP2: banco SQLite e consultas
+- [x] **CP2:** `DataFrame.join` no notebook 01, banco SQLite com 4 tabelas tipadas, 10 consultas comentadas, VIEW `vw_painel_mensal` e conferência com Pandas
 - [ ] CP3: perguntas, hipóteses e painel
 - [ ] Entrega final e pitch (link do vídeo aqui)
