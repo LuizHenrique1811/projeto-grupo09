@@ -43,9 +43,9 @@ projeto-grupo09/
 ├── notebooks/
 │   ├── 01_extracao_integracao.ipynb
 │   ├── 02_etl_sql.ipynb            # carga no SQLite, consultas e VIEW
-│   └── 03_eda_visualizacao.ipynb   # (checkpoint 3)
+│   └── 03_eda_visualizacao.ipynb   # perguntas, hipóteses e gráficos
 ├── sql/consultas.sql               # consultas do notebook 02
-├── figuras/
+├── figuras/                        # gráficos do notebook 03 (PNG)
 └── docs/
 ```
 
@@ -66,5 +66,5 @@ No Jupyter: **Kernel → Restart & Run All**. Na primeira execução, o notebook
 
 - [x] **CP1:** fontes escolhidas, extração, limpeza, harmonização da chave e merges validados com `indicator=True` e `validate=`
 - [x] **CP2:** `DataFrame.join` no notebook 01, banco SQLite com 4 tabelas tipadas, 10 consultas comentadas, VIEW `vw_painel_mensal` e conferência com Pandas
-- [ ] CP3: perguntas, hipóteses e painel
+- [x] **CP3:** notebook 02 concluído (10 consultas, VIEW e conferência com Pandas) e notebook 03 parcial: público-alvo, Big Idea, 5 perguntas com hipóteses e status provisório, análises univariada e bivariada e 5 gráficos em `figuras/`
 - [ ] Entrega final e pitch (link do vídeo aqui)
